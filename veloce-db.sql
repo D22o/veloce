@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jul 14, 2026 at 01:02 AM
+-- Generation Time: Jul 26, 2026 at 04:41 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -71,9 +71,36 @@ CREATE TABLE `users` (
   `user_name` varchar(100) NOT NULL,
   `user_email` varchar(60) NOT NULL,
   `user_pass` varchar(60) NOT NULL,
+  `phone` varchar(15) NOT NULL,
   `user_role` enum('user','admin') NOT NULL DEFAULT 'user',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Triggers `users` -- uncomment if have a permission to create triggers
+--
+-- DELIMITER $$
+-- CREATE TRIGGER `after_user_registration` AFTER INSERT ON `users` FOR EACH ROW BEGIN
+--     IF NEW.user_role = 'user' THEN
+--         INSERT INTO `user_verifications` (
+--             `user_id`, 
+--             `document_type`, 
+--             `document_number`, 
+--             `file_path`, 
+--             `status`
+--         ) VALUES (
+--             NEW.user_id, 
+--             'Unsubmitted', 
+--             'Unsubmitted', 
+--             'Unsubmitted', 
+--             'unverified'
+--         );
+--     END IF;
+-- END
+-- $$
+-- DELIMITER ;
+
+-- --------------------------------------------------------
 
 --
 -- Table structure for table `user_verifications`
@@ -82,10 +109,10 @@ CREATE TABLE `users` (
 CREATE TABLE `user_verifications` (
   `id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
-  `document_type` varchar(50) NOT NULL,
-  `document_number` varchar(100) NOT NULL,
-  `file_path` varchar(255) NOT NULL,
-  `status` enum('pending','approved','rejected') DEFAULT 'pending',
+  `document_type` varchar(50) NOT NULL DEFAULT 'Unsubmitted',
+  `document_number` varchar(100) NOT NULL DEFAULT 'Unsubmitted',
+  `file_path` varchar(255) NOT NULL DEFAULT 'Unsubmitted',
+  `status` enum('pending','approved','rejected','unverified') DEFAULT 'unverified',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -130,25 +157,25 @@ ALTER TABLE `user_verifications`
 -- AUTO_INCREMENT for table `bookings`
 --
 ALTER TABLE `bookings`
-  MODIFY `booking_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `booking_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `cars`
 --
 ALTER TABLE `cars`
-  MODIFY `car_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `car_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `user_verifications`
 --
 ALTER TABLE `user_verifications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Constraints for dumped tables

@@ -223,6 +223,23 @@ filterBtns.forEach(btn => {
     btn.innerHTML = `<span>${text}</span>`;
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+    const track = document.getElementById('carouselTrack');
+    if (track) {
+        const cards = Array.from(track.children);
+        
+        // Clone twice to ensure the track length easily exceeds screen width
+        for (let i = 0; i < 2; i++) {
+            cards.forEach(card => {
+                const clone = card.cloneNode(true);
+                // Remove reveal classes so clones aren't hidden by scroll animations
+                clone.classList.remove('reveal', 'active');
+                track.appendChild(clone);
+            });
+        }
+    }
+});
+
 // --- PRELOADER (Optional enhancement) ---
 window.addEventListener('load', () => {
     document.body.style.opacity = '0';

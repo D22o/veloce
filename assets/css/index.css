@@ -33,20 +33,7 @@
 }
 
 ::-webkit-scrollbar {
-    width: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: var(--bg-main);
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--border-color);
-    border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: var(--primary);
+   display: none;
 }
 
 html {
@@ -188,6 +175,13 @@ body:hover .cursor-glow {
 .btn-lg {
     padding: 0.8rem 2rem;
     font-size: 1.05rem;
+}
+
+.phone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
 }
 
 .badge {
@@ -660,8 +654,9 @@ body:hover .cursor-glow {
 
 .features-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 2rem;
+    justify-content: center;
 }
 
 .feature-card {
@@ -940,6 +935,210 @@ body:hover .cursor-glow {
     font-size: 1.5rem;
     color: #ffffff;
     font-weight: 800;
+}
+
+/* ==========================================================================
+   INFINITE CAROUSEL & EXPANDING CAR CARDS
+   ========================================================================== */
+
+.container-fluid {
+    width: 100%;
+    overflow: hidden;
+    padding: 3rem 0;
+}
+
+.carousel-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 2rem 0;
+    /* Soft edge fade effect */
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.carousel-track {
+    display: flex;
+    align-items: center; /* Keeps non-hovered cards centered while one expands */
+    gap: 2rem;
+    width: max-content;
+    will-change: transform;
+    animation: infinite-scroll 25s linear infinite;
+}
+
+.carousel-track .car-card {
+    opacity: 1 !important;
+    transform: none;
+}
+
+/* Pause keyframe animation when hovering over any card */
+.carousel-wrapper:hover .carousel-track {
+    animation-play-state: paused;
+}
+
+@keyframes infinite-scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* --- BASE CAR CARD (COLLAPSED STATE) --- */
+.car-card {
+    position: relative;
+    flex: 0 0 300px; /* Base collapsed width */
+    height: 320px;   /* Base collapsed height */
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    
+    /* Smooth width, height, shadow, and border transitions */
+    transition: 
+        flex-basis 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s ease,
+        box-shadow 0.45s ease;
+}
+
+.car-img-wrapper {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    transition: height 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.car-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.car-category-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(6, 11, 19, 0.85);
+    backdrop-filter: blur(8px);
+    color: var(--primary-light);
+    border: 1px solid rgba(30, 111, 255, 0.3);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    z-index: 2;
+}
+
+/* --- DETAILS SECTION --- */
+.car-details {
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+}
+
+.car-category {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.car-details h3 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin: 0.25rem 0 0 0;
+    white-space: nowrap;
+}
+
+/* Hidden elements in collapsed state */
+.car-specs, 
+.divider, 
+.car-footer {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transform: translateY(12px);
+    transition: 
+        opacity 0.35s ease 0.05s,
+        max-height 0.45s ease,
+        transform 0.35s ease 0.05s,
+        margin 0.35s ease;
+}
+
+.car-specs {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: var(--border-color);
+}
+
+.car-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.price strong {
+    color: #ffffff;
+    font-size: 1.25rem;
+}
+
+.price span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+
+/* ==========================================================================
+   ISOLATED EXPANDED HOVER STATE (REVEALS COMPLETE FOOTER & BUTTON)
+   ========================================================================== */
+
+.car-card:hover {
+    flex-basis: 360px; /* Smoothly expands wider */
+    height: 440px;     /* Smoothly expands taller */
+    border-color: var(--primary);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 35px var(--accent-glow);
+    z-index: 10;
+}
+
+/* Slightly shorten image on hover so details + button fit perfectly */
+.car-card:hover .car-img-wrapper {
+    height: 190px;
+}
+
+.car-card:hover .car-img-wrapper img {
+    transform: scale(1.08);
+}
+
+/* Reveal specs, divider, and footer cleanly */
+.car-card:hover .car-specs,
+.car-card:hover .divider,
+.car-card:hover .car-footer {
+    opacity: 1;
+    max-height: 100px;
+    transform: translateY(0);
+}
+
+.car-card:hover .car-specs {
+    margin-top: 0.75rem;
+}
+
+.car-card:hover .divider {
+    margin: 0.75rem 0;
 }
 
 /* --- TESTIMONIALS SECTION --- */

@@ -5,7 +5,7 @@
  */
 function get_token_secret_key(): string 
 {
-    return getenv('JWT_SECRET') ?: ($_ENV['JWT_SECRET']);
+    return $_ENV['JWT_SECRET'];
 }
 
 /**

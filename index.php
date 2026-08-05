@@ -67,7 +67,7 @@
                     <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80" alt="Luxury Sports Car">
                 </div>
                 <div class="floating-card card-1">
-                    <i class="fa-solid fa-shield-check"></i>
+                    <i class="fa-solid fa-shield"></i>
                     <div>
                         <strong>Insured</strong>
                         <span>Full Coverage</span>
@@ -114,86 +114,120 @@
         </div>
     </section>
 
+    <!-- UPDATED CARS SECTION -->
     <section id="cars" class="fleet-section">
-        <div class="container">
+        <div class="container-fluid">
             <div class="section-header">
                 <span class="section-badge">Collection</span>
-                <h2>Our Elite <span class="gradient-text">Fleet</span></h2>
-                <p>Select from our handpicked lineup of sports, luxury, and electric vehicles.</p>
-                <div class="filter-buttons">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="luxury">Luxury</button>
-                    <button class="filter-btn" data-filter="sports">Sports</button>
-                    <button class="filter-btn" data-filter="suv">SUVs</button>
-                </div>
+                <h2>Our Local <span class="gradient-text">Fleet</span></h2>
+                <p>Explore our reliable range of local sedans, family MPVs, and rugged SUVs. Hover over any car to view details.</p>
             </div>
 
-            <div class="fleet-grid">
-                <div class="car-card" data-category="sports" data-tilt>
-                    <div class="car-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80" alt="Porsche 911">
-                        <div class="car-overlay">
-                            <a href="#" class="btn btn-primary btn-sm">Rent Now</a>
+            <div class="carousel-wrapper">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Original Set -->
+                    <div class="car-card" data-category="sedan">
+                        <div class="car-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=600&q=80" alt="Toyota Vios City Sedan">
+                            <span class="car-category-badge">Sedan</span>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-category">Sedan / City</span>
+                            <h3>Toyota Vios XLE</h3>
+                            <div class="car-specs">
+                                <span><i class="fa-solid fa-gauge"></i> 170 km/h</span>
+                                <span><i class="fa-solid fa-gears"></i> Automatic</span>
+                                <span><i class="fa-solid fa-user"></i> 5 Seats</span>
+                            </div>
+                            <hr class="divider">
+                            <div class="car-footer">
+                                <div class="price"><strong>₱2,200</strong> <span>/ day</span></div>
+                                <a href="auth/login" class="btn btn-primary btn-sm">Rent Now</a>
+                            </div>
                         </div>
                     </div>
-                    <div class="car-details">
-                        <span class="car-category">Sports</span>
-                        <h3>Apex Touring GT</h3>
-                        <div class="car-specs">
-                            <span><i class="fa-solid fa-gauge"></i> 310 km/h</span>
-                            <span><i class="fa-solid fa-gears"></i> Auto</span>
-                            <span><i class="fa-solid fa-user"></i> 2 Seats</span>
-                        </div>
-                        <hr class="divider">
-                        <div class="car-footer">
-                            <div class="price"><strong>₱12,500</strong> <span>/ day</span></div>
-                            <a href="#" class="btn btn-primary btn-sm">Rent Now</a>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="car-card" data-category="luxury" data-tilt>
-                    <div class="car-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=600&q=80" alt="BMW 5 Series">
-                        <div class="car-overlay">
-                            <a href="#" class="btn btn-primary btn-sm">Rent Now</a>
+                    <div class="car-card" data-category="mpv">
+                        <div class="car-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=600&q=80" alt="Toyota Innova MPV">
+                            <span class="car-category-badge">MPV / Family</span>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-category">MPV / Family</span>
+                            <h3>Toyota Innova 2.8 E</h3>
+                            <div class="car-specs">
+                                <span><i class="fa-solid fa-gauge"></i> 180 km/h</span>
+                                <span><i class="fa-solid fa-gears"></i> Automatic</span>
+                                <span><i class="fa-solid fa-user"></i> 8 Seats</span>
+                            </div>
+                            <hr class="divider">
+                            <div class="car-footer">
+                                <div class="price"><strong>₱3,500</strong> <span>/ day</span></div>
+                                <a href="auth/login" class="btn btn-primary btn-sm">Rent Now</a>
+                            </div>
                         </div>
                     </div>
-                    <div class="car-details">
-                        <span class="car-category">Luxury</span>
-                        <h3>Executive Cruiser v8</h3>
-                        <div class="car-specs">
-                            <span><i class="fa-solid fa-gauge"></i> 250 km/h</span>
-                            <span><i class="fa-solid fa-gears"></i> Auto</span>
-                            <span><i class="fa-solid fa-user"></i> 5 Seats</span>
-                        </div>
-                        <hr class="divider">
-                        <div class="car-footer">
-                            <div class="price"><strong>₱9,000</strong> <span>/ day</span></div>
-                            <a href="#" class="btn btn-primary btn-sm">Rent Now</a>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="car-card" data-category="suv" data-tilt>
-                    <div class="car-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80" alt="Range Rover">
-                        <div class="car-overlay">
-                            <a href="#" class="btn btn-primary btn-sm">Rent Now</a>
+                    <div class="car-card" data-category="suv">
+                        <div class="car-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80" alt="Toyota Fortuner SUV">
+                            <span class="car-category-badge">SUV / 4x4</span>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-category">SUV / Midsize</span>
+                            <h3>Toyota Fortuner LTD</h3>
+                            <div class="car-specs">
+                                <span><i class="fa-solid fa-gauge"></i> 190 km/h</span>
+                                <span><i class="fa-solid fa-gears"></i> 4x4 Auto</span>
+                                <span><i class="fa-solid fa-user"></i> 7 Seats</span>
+                            </div>
+                            <hr class="divider">
+                            <div class="car-footer">
+                                <div class="price"><strong>₱4,800</strong> <span>/ day</span></div>
+                                <a href="auth/login" class="btn btn-primary btn-sm">Rent Now</a>
+                            </div>
                         </div>
                     </div>
-                    <div class="car-details">
-                        <span class="car-category">SUVs</span>
-                        <h3>Stealth Matrix 4x4</h3>
-                        <div class="car-specs">
-                            <span><i class="fa-solid fa-gauge"></i> 220 km/h</span>
-                            <span><i class="fa-solid fa-gears"></i> Auto</span>
-                            <span><i class="fa-solid fa-user"></i> 7 Seats</span>
+
+                    <div class="car-card" data-category="sedan">
+                        <div class="car-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=600&q=80" alt="Honda City Sedan">
+                            <span class="car-category-badge">Sedan</span>
                         </div>
-                        <hr class="divider">
-                        <div class="car-footer">
-                            <div class="price"><strong>₱10,500</strong> <span>/ day</span></div>
-                            <a href="#" class="btn btn-primary btn-sm">Rent Now</a>
+                        <div class="car-details">
+                            <span class="car-category">Sedan / City</span>
+                            <h3>Honda City RS</h3>
+                            <div class="car-specs">
+                                <span><i class="fa-solid fa-gauge"></i> 180 km/h</span>
+                                <span><i class="fa-solid fa-gears"></i> CVT Auto</span>
+                                <span><i class="fa-solid fa-user"></i> 5 Seats</span>
+                            </div>
+                            <hr class="divider">
+                            <div class="car-footer">
+                                <div class="price"><strong>₱2,500</strong> <span>/ day</span></div>
+                                <a href="auth/login" class="btn btn-primary btn-sm">Rent Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="car-card" data-category="mpv">
+                        <div class="car-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=600&q=80" alt="Mitsubishi Xpander">
+                            <span class="car-category-badge">MPV</span>
+                        </div>
+                        <div class="car-details">
+                            <span class="car-category">MPV / Crossover</span>
+                            <h3>Mitsubishi Xpander Cross</h3>
+                            <div class="car-specs">
+                                <span><i class="fa-solid fa-gauge"></i> 175 km/h</span>
+                                <span><i class="fa-solid fa-gears"></i> Automatic</span>
+                                <span><i class="fa-solid fa-user"></i> 7 Seats</span>
+                            </div>
+                            <hr class="divider">
+                            <div class="car-footer">
+                                <div class="price"><strong>₱3,200</strong> <span>/ day</span></div>
+                                <a href="auth/login" class="btn btn-primary btn-sm">Rent Now</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -214,9 +248,9 @@
                     <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                     <p>"The online booking was completely seamless, and the car was immaculate. Exceptional experience from checkout to drop-off."</p>
                     <div class="client-info">
-                        <div class="client-avatar">MA</div>
+                        <div class="client-avatar">JD</div>
                         <div class="client-meta">
-                            <strong>Marc A.</strong>
+                            <strong>John D.</strong>
                             <span>Manila</span>
                         </div>
                     </div>
@@ -224,11 +258,11 @@
                 <div class="testimonial-card" data-tilt>
                     <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
                     <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-                    <p>"Flawless fleet curation. Renting the Apex GT for our weekend run was worth every single peso. Highly secure booking portal."</p>
+                    <p>"Flawless fleet curation. Renting the Fortuner for our provincial trip was worth every single peso. Highly secure booking portal."</p>
                     <div class="client-info">
-                        <div class="client-avatar">KE</div>
+                        <div class="client-avatar">JS</div>
                         <div class="client-meta">
-                            <strong>Kenneth E.</strong>
+                            <strong>Jane S.</strong>
                             <span>Pampanga</span>
                         </div>
                     </div>
@@ -253,10 +287,15 @@
         <div class="cta-container">
             <div class="cta-content">
                 <h2>Ready to <span class="gradient-text">Hit the Road?</span></h2>
-                <p>Join thousands of satisfied drivers who trust Veloce for their premium rental needs. Book now and experience the difference.</p>
+                <p>Join thousands of satisfied drivers who trust Veloce for their rental needs. Book now and experience the difference.</p>
                 <div class="cta-buttons">
                     <a href="#cars" class="btn btn-primary btn-lg">Browse Fleet</a>
-                    <a href="tel:+63123456789" class="btn btn-outline btn-lg"><i class="fa-solid fa-phone"></i> Call Us</a>
+                    <a href="tel:+63123456789" class="btn btn-outline btn-lg">
+                        <div class="phone">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Call Us</span>
+                        </div>
+                    </a>
                 </div>
             </div>
             <div class="cta-visual">

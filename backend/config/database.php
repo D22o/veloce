@@ -18,10 +18,10 @@ class Database {
         }
 
         // Grab values directly out of our environment safely
-        $host     = getenv('DB_HOST') ?: 'localhost';
-        $db_name  = getenv('DB_NAME');
-        $username = getenv('DB_USER') ?: 'root';
-        $password = getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : '';
+        $host     = $_ENV['DB_HOST'] ?: 'localhost';
+        $db_name  = $_ENV['DB_NAME'];
+        $username = $_ENV['DB_USER'] ?: 'root';
+        $password = $_ENV['DB_PASSWORD'] !== false ? $_ENV['DB_PASSWORD'] : '';
 
         try {
             $dsn = "mysql:host=" . $host . ";dbname=" . $db_name . ";charset=utf8mb4";

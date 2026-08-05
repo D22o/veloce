@@ -16,7 +16,7 @@ if (file_exists($envFile)) {
     }
 }
 
-define('APP_URL', getenv('APP_URL') ?: 'http://localhost/test');
+define('APP_URL', $_ENV['APP_URL'] ?: 'http://localhost/test');
 
 /**
  * ------------------------------------------------------

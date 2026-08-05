@@ -261,13 +261,15 @@ class AuthController
         // --- OTP is CORRECT ---
         if ($context === 'register') {
             // Handle database creation for new user
-            $created = $this->userModel->createUser([
+            $createdId = $this->userModel->createUser([
                 'username' => $tempData['user_name'],
                 'email'    => $tempData['user_email'],
                 'password' => $tempData['user_pass']
             ]);
 
-            if ($created) {
+            $createdVerificationProfile = $this->userModel->createUserVerificationProfile($createdId);
+
+            if ($createdVerificationProfile) {
                 unset($_SESSION['temp_reg_data']);
                 $_SESSION['auth_success'] = "Verification successful! Welcome to Veloce.";
                 header("Location: " . APP_URL . "/auth/login");

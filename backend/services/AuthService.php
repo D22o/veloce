@@ -6,7 +6,7 @@ use Backend\Controllers\AuthController;
 
 class AuthService
 {
-    private $authController;
+    private AuthController $authController;
 
     public function __construct()
     {

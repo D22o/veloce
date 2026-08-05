@@ -53,7 +53,22 @@ class UserModel
             $stmt->bindParam(':name', $data['username'], PDO::PARAM_STR);
             $stmt->bindParam(':email', $data['email'], PDO::PARAM_STR);
             $stmt->bindParam(':pass', $data['password'], PDO::PARAM_STR);
+            $stmt->execute();
 
+            return (int) $this->conn->lastInsertId();
+        } catch (PDOException $e) {
+            error_log("Registration Database Error: " . $e->getMessage());
+            return false;
+        }
+    }
+
+    public function createUserVerificationProfile(int $userId)
+    {
+        $query = "INSERT INTO " . $this->verificationTable . " (user_id) VALUES (:id)";
+
+        try {
+            $stmt = $this->conn->prepare($query);
+            $stmt->bindParam(':id', $userId, PDO::PARAM_INT);
             return $stmt->execute();
         } catch (PDOException $e) {
             error_log("Registration Database Error: " . $e->getMessage());
