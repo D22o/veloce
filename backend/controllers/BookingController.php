@@ -23,6 +23,14 @@ class BookingController
         $booking = $this->bookingModel->insertBooking($data);
         return $booking;
     }
+    public function approveBookingWithPaymentDetails(int $bookingId, string $paymentReference, string $paymentProof)
+    {
+        return $this->bookingModel->updatePaymentProof($bookingId, $paymentReference, $paymentProof);
+    }
+    public function cancelBooking(int $bookingId, string $reason)
+    {
+        return $this->bookingModel->cancelBooking($bookingId, $reason);
+    }
     public function getCarPricePerDay(int $carId)
     {
         return $this->listingModel->getFleetPriceById($carId);

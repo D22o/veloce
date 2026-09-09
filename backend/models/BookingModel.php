@@ -20,8 +20,10 @@ class BookingModel
 
     public function insertBooking(array $data): ?int
     {
-        $query = "INSERT INTO " . $this->table . " (user_id, car_id, pickup_date, return_date, total_days, total_price, booking_status, payment_status) 
-                       VALUES (:user_id, :car_id, :pickup_date, :return_date, :total_days, :total_price, 'Pending', 'Unpaid')";
+        $query = "INSERT INTO " . $this->table . " 
+                (user_id, car_id, pickup_date, return_date, total_days, total_price, payment_method, booking_status, payment_status) 
+                VALUES 
+                (:user_id, :car_id, :pickup_date, :return_date, :total_days, :total_price, :payment_method, 'Pending', 'Unpaid')";
 
         try {
             $stmt = $this->conn->prepare($query);
@@ -29,11 +31,65 @@ class BookingModel
             $stmt->bindParam(':car_id', $data['car_id'], PDO::PARAM_INT);
             $stmt->bindParam(':pickup_date', $data['pickup_date'], PDO::PARAM_STR);
             $stmt->bindParam(':return_date', $data['return_date'], PDO::PARAM_STR);
-            $stmt->bindParam(':total_days', $data['total_days'], PDO::PARAM_STR);
+            $stmt->bindParam(':total_days', $data['total_days'], PDO::PARAM_INT);
             $stmt->bindParam(':total_price', $data['total_price'], PDO::PARAM_STR);
+            $stmt->bindParam(':payment_method', $data['payment_method'], PDO::PARAM_STR);
             return $stmt->execute();
         } catch (PDOException $e) {
             error_log("Booking insertion failed: " . $e->getMessage());
+            return false;
+        }
+    }
+    public function updatePaymentProof(int $bookingId, string $paymentDetails, string $paymentProof)
+    {
+        $query = "UPDATE " . $this->table . " 
+                SET payment_reference = :payment_reference,
+                    payment_proof = :payment_proof,
+                    payment_status = 'Paid'
+                WHERE booking_id = :booking_id";
+
+        try {
+            $stmt = $this->conn->prepare($query);
+            $stmt->bindParam(':payment_reference', $paymentDetails, PDO::PARAM_STR);
+            $stmt->bindParam(':payment_proof', $paymentProof, PDO::PARAM_STR);
+            $stmt->bindParam(':booking_id', $bookingId, PDO::PARAM_INT);
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            error_log("Payment details update failed: " . $e->getMessage());
+        }
+    }
+    /**
+     * Call this method when the admin approves a booking and provides payment details
+     */
+    public function approveBookingWithPaymentDetails(int $bookingId, string $paymentDetails): bool
+    {
+        $query = "UPDATE " . $this->table . " 
+                SET booking_status = 'Approved', payment_details = :payment_details 
+                WHERE booking_id = :booking_id";
+
+        try {
+            $stmt = $this->conn->prepare($query);
+            $stmt->bindParam(':payment_details', $paymentDetails, PDO::PARAM_STR);
+            $stmt->bindParam(':booking_id', $bookingId, PDO::PARAM_INT);
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            error_log("Approval and payment details insertion failed: " . $e->getMessage());
+            return false;
+        }
+    }
+    public function cancelBooking(int $bookingId, string $cancellationReason): bool
+    {
+        $query = "UPDATE " . $this->table . " 
+                  SET booking_status = 'Cancelled', cancel_reason = :cancel_reason 
+                  WHERE booking_id = :booking_id";
+
+        try {
+            $stmt = $this->conn->prepare($query);
+            $stmt->bindParam(':cancel_reason', $cancellationReason, PDO::PARAM_STR);
+            $stmt->bindParam(':booking_id', $bookingId, PDO::PARAM_INT);
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            error_log("Booking cancellation failed: " . $e->getMessage());
             return false;
         }
     }

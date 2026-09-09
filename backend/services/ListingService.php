@@ -56,7 +56,7 @@ class ListingService
         $fallbackImage = $data['existing_image'] ?? 'default-car.png';
 
         // Set the cleaned image string to whatever our corrected parser returns
-        $cleanData['car_image'] = imageParser($uploadedFile, $fallbackImage);
+        $cleanData['car_image'] = imageParser($uploadedFile, $fallbackImage, 'fleet');
 
         return $cleanData;
     }

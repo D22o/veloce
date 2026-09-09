@@ -151,18 +151,41 @@ class UserModel
             return [];
         }
     }
-    public function updateUserVerificationStatus(int $userId, string $status)
+    public function getUserVerificationDetails(int $userId): ?array 
     {
-        $query = "UPDATE " . $this->verificationTable ." 
-                SET status = :status 
+        $query = "SELECT status, rejection_reason FROM " . $this->verificationTable . " WHERE user_id = :user_id ORDER BY created_at DESC LIMIT 1";
+        try {
+            $stmt = $this->conn->prepare($query);
+            $stmt->bindParam(':user_id', $userId, PDO::PARAM_INT);
+            $stmt->execute();
+            $result = $stmt->fetch(PDO::FETCH_ASSOC);
+            return $result ?: null;
+        } catch (PDOException $e) {
+            error_log("Verification Details Retrieval Error: " . $e->getMessage());
+            return null;
+        }
+    }
+    public function updateUserVerificationStatus(int $userId, string $status, ?string $reason = null): bool
+    {
+        $query = "UPDATE " . $this->verificationTable . " 
+                SET status = :status, 
+                    rejection_reason = :reason 
                 WHERE user_id = :user_id";
         try {
             $stmt = $this->conn->prepare($query);
             $stmt->bindParam(':status', $status, PDO::PARAM_STR);
+            
+            // Bind reason or NULL
+            if ($reason !== null) {
+                $stmt->bindParam(':reason', $reason, PDO::PARAM_STR);
+            } else {
+                $stmt->bindValue(':reason', null, PDO::PARAM_NULL);
+            }
+            
             $stmt->bindParam(':user_id', $userId, PDO::PARAM_INT);
             return $stmt->execute();
         } catch (PDOException $e) {
-            error_log("Database Deletion Exception: " . $e->getMessage());
+            error_log("Verification Status Update Exception: " . $e->getMessage());
             return false;
         }
     }

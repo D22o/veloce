@@ -1,6 +1,6 @@
 <?php
 
-function imageParser(?array $image_data, string $fallbackName): string
+function imageParser(?array $image_data, string $fallbackName, string $uploadDir): string
 {
     // Check if a file was actually uploaded without errors
     if (isset($image_data) && $image_data['error'] === UPLOAD_ERR_OK) {
@@ -14,7 +14,7 @@ function imageParser(?array $image_data, string $fallbackName): string
             $newImageName = 'car_' . time() . '_' . random_int(1000, 9999) . '.' . $fileExtension;
             
             // Standardize output directory path to matching uploads folder
-            $uploadFileDir = dirname(__DIR__, 2) . '/data/fleet/';
+            $uploadFileDir = dirname(__DIR__, 2) . '/data/' . $uploadDir . '/';
             
             if (!is_dir($uploadFileDir)) {
                 mkdir($uploadFileDir, 0755, true);

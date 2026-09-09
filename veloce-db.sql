@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jul 26, 2026 at 04:41 AM
+-- Generation Time: Sep 09, 2026 at 08:47 PM
 -- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- PHP Version: 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -36,7 +36,13 @@ CREATE TABLE `bookings` (
   `total_days` int(3) NOT NULL,
   `total_price` decimal(10,2) NOT NULL,
   `booking_status` enum('Pending','Approved','Active','Completed','Cancelled') NOT NULL DEFAULT 'Pending',
-  `payment_status` enum('Unpaid','Paid','Refunded') NOT NULL DEFAULT 'Unpaid',
+  `payment_status` enum('Unpaid','Paid','Refunded','Pending_Review') NOT NULL DEFAULT 'Unpaid',
+  `payment_proof` varchar(50) NOT NULL,
+  `payment_reference` varchar(60) NOT NULL,
+  `payment_method` enum('Cash','GCash','Bank Transfer') NOT NULL,
+  `payment_details` text NOT NULL,
+  `rejection_reason` text NOT NULL,
+  `cancel_reason` text NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -62,6 +68,8 @@ CREATE TABLE `cars` (
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+-- --------------------------------------------------------
+
 --
 -- Table structure for table `users`
 --
@@ -75,6 +83,27 @@ CREATE TABLE `users` (
   `user_role` enum('user','admin') NOT NULL DEFAULT 'user',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `user_verifications`
+--
+
+CREATE TABLE `user_verifications` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `document_type` varchar(50) NOT NULL DEFAULT 'Unsubmitted',
+  `document_number` varchar(100) NOT NULL DEFAULT 'Unsubmitted',
+  `file_path` varchar(255) NOT NULL DEFAULT 'Unsubmitted',
+  `status` enum('pending','approved','rejected','unverified') DEFAULT 'unverified',
+  `rejection_reason` text NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Indexes for dumped tables
+--
 
 --
 -- Triggers `users` -- uncomment if have a permission to create triggers
@@ -101,24 +130,6 @@ CREATE TABLE `users` (
 -- DELIMITER ;
 
 -- --------------------------------------------------------
-
---
--- Table structure for table `user_verifications`
---
-
-CREATE TABLE `user_verifications` (
-  `id` int(11) NOT NULL,
-  `user_id` int(11) NOT NULL,
-  `document_type` varchar(50) NOT NULL DEFAULT 'Unsubmitted',
-  `document_number` varchar(100) NOT NULL DEFAULT 'Unsubmitted',
-  `file_path` varchar(255) NOT NULL DEFAULT 'Unsubmitted',
-  `status` enum('pending','approved','rejected','unverified') DEFAULT 'unverified',
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Indexes for dumped tables
---
 
 --
 -- Indexes for table `bookings`
@@ -157,25 +168,25 @@ ALTER TABLE `user_verifications`
 -- AUTO_INCREMENT for table `bookings`
 --
 ALTER TABLE `bookings`
-  MODIFY `booking_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `booking_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `cars`
 --
 ALTER TABLE `cars`
-  MODIFY `car_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `car_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `user_verifications`
 --
 ALTER TABLE `user_verifications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Constraints for dumped tables

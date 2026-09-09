@@ -21,6 +21,14 @@ class BookingService
             case 'booking/create-booking':
                 $this->cleanBookingData($data);
                 break;
+            
+            case 'booking/submit-payment':
+                $this->validatePaymentDetails($data);
+                break;
+
+            case 'booking/cancel':
+                $this->cancelBooking($data);
+                break;
 
             default:
                 throw new Exception("Action not recognized: " . $action);
@@ -33,12 +41,16 @@ class BookingService
             $this->abort("Unauthorized access. Please log in first.", "user/fleet-listings");
         }
 
+        $allowedPaymentMethods = ['Cash', 'GCash', 'Bank Transfer'];
+        $paymentMethod = isset($data['payment_method']) ? trim($data['payment_method']) : '';
+
         // Sanitize and validate inputs
         $cleanedData = [
-            'user_id'     => (int)$_SESSION['user_id'], // Retrieve securely from Session, never rely on $_POST
-            'car_id'      => filter_var($data['car_id'] ?? null, FILTER_VALIDATE_INT),
-            'pickup_date' => isset($data['pickup_date']) ? trim($data['pickup_date']) : null,
-            'return_date' => isset($data['return_date']) ? trim($data['return_date']) : null,
+            'user_id'        => (int)$_SESSION['user_id'],
+            'car_id'         => filter_var($data['car_id'] ?? null, FILTER_VALIDATE_INT),
+            'pickup_date'    => isset($data['pickup_date']) ? trim($data['pickup_date']) : null,
+            'return_date'    => isset($data['return_date']) ? trim($data['return_date']) : null,
+            'payment_method' => in_array($paymentMethod, $allowedPaymentMethods, true) ? $paymentMethod : null,
         ];
 
         // 1. Structural Checks
@@ -50,7 +62,11 @@ class BookingService
             $this->abort("Both Pick-up and Return dates are required.", "user/fleet-listings");
         }
 
-        // 2. Date Format Validation (Object-Oriented native replacement)
+        if (!$cleanedData['payment_method']) {
+            $this->abort("Please select a valid payment method (Cash, GCash, or Bank Transfer).", "user/fleet-listings");
+        }
+
+        // 2. Date Format Validation
         if (!isValidDateFormat($cleanedData['pickup_date']) || !isValidDateFormat($cleanedData['return_date'])) {
             $this->abort("Invalid date formatting. Please use the system calendar.", "user/fleet-listings");
         }
@@ -76,7 +92,6 @@ class BookingService
             $this->abort("Asset allocations cannot exceed a maximum limit of 30 days.", "user/fleet-listings");
         }
 
-        // Try getting the vehicle rate safely
         $carInfo    = $this->bookingController->getCarPricePerDay($cleanedData['car_id']);
         $dailyPrice = floatval($carInfo['price_per_day'] ?? 0);
 
@@ -84,7 +99,6 @@ class BookingService
             $this->abort("Could not retrieve active vehicle pricing. Try again.", "user/fleet-listings");
         }
 
-        // --- MAP THE VALUES EXPECTED BY YOUR MODEL ---
         $cleanedData['total_days']  = $totalDays;
         $cleanedData['total_price'] = $dailyPrice * $totalDays;
 
@@ -92,10 +106,64 @@ class BookingService
         $isOkay = $this->bookingController->createBooking($cleanedData);
 
         if ($isOkay) {
-            $_SESSION['booking_success'] = "Booking Success!";
+            $_SESSION['booking_success'] = "Booking request submitted! Waiting for admin approval and payment instructions.";
             $this->redirect("user/fleet-listings");
         } else {
             $this->abort("Booking Failed, Something Went Wrong", "user/fleet-listings");
+        }
+    }
+    private function validatePaymentDetails(array $data)
+    {
+        if (!isset($data['booking_id'], $data['reference_number'], $_FILES['payment_proof'])) {
+            $this->abort("Missing required payment information.", "user/my-bookings");
+        }
+
+        $bookingId      = (int)$data['booking_id'];
+        $paymentReference = trim($data['reference_number']);
+        $paymentProof     = $_FILES['payment_proof'] ?? null;
+        $fallbackImage = $data['existing_image'] ?? 'default-proof.png';
+
+        // Use the image parser utility to handle the uploaded payment proof
+        $paymentProofFileName = imageParser($paymentProof, $fallbackImage, 'payments');
+
+        if ($bookingId <= 0) {
+            $this->abort("Invalid booking reference. Please try again.", "user/my-bookings");
+        }
+
+        if (empty($paymentReference)) {
+            $this->abort("Payment reference cannot be empty. Please provide a valid reference.", "user/my-bookings");
+        }
+
+        // Delegate to BookingController for approval and payment details insertion
+        $isApproved = $this->bookingController->approveBookingWithPaymentDetails($bookingId, $paymentReference, $paymentProofFileName);
+
+        if ($isApproved) {
+            $_SESSION['booking_success'] = "Booking approved and payment details recorded successfully.";
+            $this->redirect("user/my-bookings");
+        } else {
+            $this->abort("Failed to approve booking or record payment details. Please try again.", "user/my-bookings");
+        }
+    }
+    public function cancelBooking(array $data): void
+    {
+        if (!isset($data['booking_id'])) {
+            $this->abort("Missing booking ID for cancellation.", "user/my-bookings");
+        }
+
+        $bookingId = (int)$data['booking_id'];
+
+        if ($bookingId <= 0) {
+            $this->abort("Invalid booking ID. Please try again.", "user/my-bookings");
+        }
+
+        // Delegate to BookingController for cancellation
+        $isCancelled = $this->bookingController->cancelBooking($bookingId, $data['cancel_reason'] ?? 'User Requested Cancellation');
+
+        if ($isCancelled) {
+            $_SESSION['booking_success'] = "Booking cancelled successfully.";
+            $this->redirect("user/my-bookings");
+        } else {
+            $this->abort("Failed to cancel the booking. Please try again.", "user/my-bookings");
         }
     }
     public function getAllBookings()

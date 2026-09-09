@@ -265,12 +265,12 @@ $availableCars = $listingService->searchAvailableFleet($search, $type);
 </div>
 
 <!-- Booking Modal Container -->
+<!-- Booking Modal Container -->
 <div class="booking-modal-overlay" id="bookingOverlay" onclick="closeModalOnOverlay(event)">
     <div class="booking-window">
         <h3 id="modalVehicleName" style="color: #fff; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.25rem;">Confirm Secure Allocation</h3>
         <p style="color: #8da2bb; font-size: 0.85rem; margin: 0 0 1.5rem 0;">Provide your operational window details below.</p>
         
-        <!-- Updated Action to unified API Endpoint target -->
         <form action="<?= APP_URL ?>/api/booking/create-booking" method="POST">
             <input type="hidden" name="car_id" id="modalCarId">
             
@@ -283,6 +283,17 @@ $availableCars = $listingService->searchAvailableFleet($search, $type);
                 <div style="display: flex; flex-direction: column; gap: 0.4rem;">
                     <label style="color: #8da2bb; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Return Date</label>
                     <input type="date" name="return_date" id="inputReturn" class="search-input-field" style="width:100%; box-sizing: border-box;" required>
+                </div>
+
+                <!-- ADDED: Payment Method Selection -->
+                <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                    <label style="color: #8da2bb; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Payment Method</label>
+                    <select name="payment_method" id="inputPaymentMethod" class="filter-dropdown" style="width:100%; box-sizing: border-box;" required>
+                        <option value="" disabled selected>Select Payment Option</option>
+                        <option value="Cash">Cash</option>
+                        <option value="GCash">GCash</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                    </select>
                 </div>
             </div>
 

@@ -34,6 +34,10 @@ class StatusService
                 $this->validateDeclineAction($data);
                 break;
 
+            case 'status/active-status':
+                $this->validateActiveAction($data);
+                break;
+
             case 'status/complete-status':
                 $this->validateCompleteAction($data);
                 break;
@@ -54,13 +58,14 @@ class StatusService
     private function validateApproveAction(array $data): void
     {
         $bookingId = filter_var($data['id'] ?? null, FILTER_VALIDATE_INT);
+        $paymentDetails = trim($data['payment_details'] ?? '');
         
         if (!$bookingId) {
             $_SESSION['booking_admin_error'] = "Invalid or missing tracking identifier.";
             $this->redirect("admin/manage-bookings");
         }
 
-        if ($this->statusController->approveAction($bookingId)) {
+        if ($this->statusController->approveAction($bookingId, $paymentDetails)) {
             $_SESSION['booking_admin_success'] = "Allocation pipeline updated: Approved and dispatched.";
         } else {
             $_SESSION['booking_admin_error'] = "Status change failed: Target transaction missing or rejected.";
@@ -71,20 +76,41 @@ class StatusService
     private function validateDeclineAction(array $data): void
     {
         $bookingId = filter_var($data['id'] ?? null, FILTER_VALIDATE_INT);
-        
+        $rejectionReason = trim($data['rejection_reason'] ?? '');
+
         if (!$bookingId) {
             $_SESSION['booking_admin_error'] = "Invalid or missing tracking identifier.";
             $this->redirect("admin/manage-bookings");
         }
 
-        if ($this->statusController->declineAction($bookingId)) {
+        if (empty($rejectionReason)) {
+            $_SESSION['booking_admin_error'] = "Please provide a reason for declining the reservation.";
+            $this->redirect("admin/manage-bookings");
+        }
+
+        if ($this->statusController->declineAction($bookingId, $rejectionReason)) {
             $_SESSION['booking_admin_success'] = "Reservation allocation declined.";
         } else {
             $_SESSION['booking_admin_error'] = "Status change failed: Target transaction missing or rejected.";
         }
         $this->redirect("admin/manage-bookings");
     }
+    private function validateActiveAction(array $data): void
+    {
+        $bookingId = filter_var($data['id'] ?? null, FILTER_VALIDATE_INT);
+        
+        if (!$bookingId) {
+            $_SESSION['booking_admin_error'] = "Invalid or missing tracking identifier.";
+            $this->redirect("admin/manage-bookings");
+        }
 
+        if ($this->statusController->activeAction($bookingId)) {
+            $_SESSION['booking_admin_success'] = "Asset successfully dispatched to the field.";
+        } else {
+            $_SESSION['booking_admin_error'] = "Status change failed: Target transaction missing or rejected.";
+        }
+        $this->redirect("admin/manage-bookings");
+    }
     private function validateCompleteAction(array $data): void
     {
         $bookingId = filter_var($data['id'] ?? null, FILTER_VALIDATE_INT);
@@ -101,53 +127,61 @@ class StatusService
         }
         $this->redirect("admin/manage-bookings");
     }
+    public function validateAdminRejectUser(array $data)
+    {
+        $verificationId = intval($data['verification_id'] ?? 0);
+        $actionDecision = $data['action_decision'] ?? '';
+        $rejectionReason = trim($data['rejection_reason'] ?? '');
+
+        // Enforce valid input and require a non-empty rejection reason
+        if ($verificationId <= 0 || $actionDecision !== 'rejected') {
+            $_SESSION['audit_error'] = "Invalid operational parameters received.";
+            $this->redirect("admin/verify-users");
+            exit;
+        }
+
+        if (empty($rejectionReason)) {
+            $_SESSION['audit_error'] = "A reason must be provided when rejecting a user verification.";
+            $this->redirect("admin/verify-users");
+            exit;
+        }
+
+        $isSuccess = $this->statusController->rejectUserVerification($verificationId, 'rejected', $rejectionReason);
+        
+        if ($isSuccess) {
+            $_SESSION['verification_status'] = 'rejected';
+            $_SESSION['audit_success'] = "Driver credential request was successfully status-shifted to: REJECTED";
+        } else {
+            $_SESSION['audit_error'] = "Target request tracking node was not found or failed to update.";
+        }
+
+        $this->redirect("admin/verify-users");
+        exit;
+    }
+
     public function validateAdminApprovedUser(array $data)
     {
         $verificationId = intval($data['verification_id'] ?? 0);
         $actionDecision = $data['action_decision'] ?? '';
 
-        // Validate inputs
-        if ($verificationId <= 0 || !in_array($actionDecision, ['approved', 'rejected'])) {
+        if ($verificationId <= 0 || $actionDecision !== 'approved') {
             $_SESSION['audit_error'] = "Invalid operational parameters received.";
             $this->redirect("admin/verify-users");
             exit;
         }
 
-        $isSuccess = $this->statusController->approveUserVerification($verificationId, $actionDecision);
+        // Explicitly pass null for reason on approval to clear prior rejection messages
+        $isSuccess = $this->statusController->approveUserVerification($verificationId, 'approved');
+        
         if ($isSuccess) {
-            $_SESSION['verification_status'] = $actionDecision;
-            $_SESSION['audit_success'] = "Driver credential request was successfully status-shifted to: " . strtoupper($actionDecision);
-            $this->redirect("admin/verify-users");
-            exit;
+            $_SESSION['verification_status'] = 'approved';
+            $_SESSION['audit_success'] = "Driver credential request was successfully status-shifted to: APPROVED";
         } else {
             $_SESSION['audit_error'] = "Target request tracking node was not found.";
-            $this->redirect("admin/verify-users");
-            exit;
-        }
-    }
-    public function validateAdminRejectUser(array $data)
-    {
-        $verificationId = intval($data['verification_id'] ?? 0);
-        $actionDecision = $data['action_decision'] ?? '';
-
-        // Validate inputs
-        if ($verificationId <= 0 || !in_array($actionDecision, ['approved', 'rejected'])) {
-            $_SESSION['audit_error'] = "Invalid operational parameters received.";
-            $this->redirect("admin/verify-users");
-            exit;
         }
 
-        $isSuccess = $this->statusController->rejectUserVerification($verificationId, $actionDecision);
-        if ($isSuccess) {
-            $_SESSION['verification_status'] = $actionDecision;
-            $_SESSION['audit_success'] = "Driver credential request was successfully status-shifted to: " . strtoupper($actionDecision);
-            $this->redirect("admin/verify-users");
-            exit;
-        } else {
-            $_SESSION['audit_error'] = "Target request tracking node was not found.";
-            $this->redirect("admin/verify-users");
-            exit;
-        }
+        $this->redirect("admin/verify-users");
+        exit;
     }
     private function redirect(string $redirectPath): void
     {

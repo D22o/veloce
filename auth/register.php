@@ -37,10 +37,22 @@
                     <h2>Registration Portal</h2>
                     <p>Provide your basic driver metadata details.</p>
                 </div>
-                <?php if (isset($_SESSION['reg_error'])): ?>
+                <?php if (isset($_SESSION['auth_success'])): ?>
+                    <div style="background: rgba(46, 204, 113, 0.1); border: 1px solid #2ecc71; color: #2ecc71; padding: 0.8rem 1rem; border-radius: 8px; font-size: 0.9rem; margin-bottom: 1.5rem; font-weight: 500;">
+                        <i class="fa-solid fa-circle-check" style="margin-right: 6px;"></i> 
+                        <?php 
+                            echo $_SESSION['auth_success']; 
+                            unset($_SESSION['auth_success']);
+                        ?>
+                    </div>
+                <?php endif; ?>
+                <?php if (isset($_SESSION['auth_error'])): ?>
                     <div style="background: rgba(255, 74, 74, 0.1); border: 1px solid #ff4a4a; color: #ff4a4a; padding: 0.8rem 1rem; border-radius: 8px; font-size: 0.9rem; margin-bottom: 1.5rem; font-weight: 500;">
                         <i class="fa-solid fa-triangle-exclamation" style="margin-right: 6px;"></i> 
-                        <?php echo $_SESSION['reg_error']; unset($_SESSION['reg_error']); ?>
+                        <?php 
+                            echo $_SESSION['auth_error']; 
+                            unset($_SESSION['auth_error']); // Flush after reading
+                        ?>
                     </div>
                 <?php endif; ?>
                 <form id="form-register" class="auth-action-form" action="<?= APP_URL ?>/api/auth/register" method="POST">

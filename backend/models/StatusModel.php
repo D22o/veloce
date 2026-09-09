@@ -37,18 +37,18 @@ class StatusModel
     }
 
     /**
-     * Approves a booking: Marks booking as 'Approved' and 'Paid', flips vehicle state to 'Rented'
+     * Approves a booking: Marks booking as 'Approved' and 'Unpaid'
      */
-    public function approveBooking(int $bookingId, int $carId): bool
+    public function approveBooking(int $bookingId, string $paymentDetails): bool
     {
         try {
             $this->conn->beginTransaction();
 
-            $stmt1 = $this->conn->prepare("UPDATE " . $this->bookingsTable . " SET booking_status = 'Approved', payment_status = 'Paid' WHERE booking_id = :id");
-            $stmt1->execute([':id' => $bookingId]);
-
-            $stmt2 = $this->conn->prepare("UPDATE " . $this->carsTable . " SET status = 'Rented' WHERE car_id = :car_id");
-            $stmt2->execute([':car_id' => $carId]);
+            $stmt1 = $this->conn->prepare("UPDATE " . $this->bookingsTable . " SET booking_status = 'Approved', payment_status = 'Unpaid', payment_details = :payment_details WHERE booking_id = :id");
+            $stmt1->execute([
+                ':id' => $bookingId,
+                ':payment_details' => $paymentDetails
+            ]);
 
             return $this->conn->commit();
         } catch (Exception $e) {
@@ -61,16 +61,45 @@ class StatusModel
     }
 
     /**
-     * Declines a booking: Marks booking as 'Cancelled'
+     * Declines a booking: Marks booking as 'Cancelled' and stores the rejection reason
      */
-    public function declineBooking(int $bookingId): bool
+    public function declineBooking(int $bookingId, string $reason = ''): bool
     {
-        $query = "UPDATE " . $this->bookingsTable . " SET booking_status = 'Cancelled' WHERE booking_id = :id";
+        $query = "UPDATE " . $this->bookingsTable . " 
+                  SET booking_status = 'Cancelled', rejection_reason = :reason 
+                  WHERE booking_id = :id";
         try {
             $stmt = $this->conn->prepare($query);
-            return $stmt->execute([':id' => $bookingId]);
+            return $stmt->execute([
+                ':reason' => $reason,
+                ':id'     => $bookingId
+            ]);
         } catch (PDOException $e) {
             error_log("Failed to decline booking transaction: " . $e->getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Activates a booking: Marks booking as 'Active'
+     */
+    public function activeBooking(int $bookingId, int $carId): bool
+    {   
+        try {
+            $this->conn->beginTransaction();
+
+            $stmt1 = $this->conn->prepare("UPDATE " . $this->bookingsTable . " SET booking_status = 'Active' WHERE booking_id = :id");
+            $stmt1->execute([':id' => $bookingId]);
+
+            $stmt2 = $this->conn->prepare("UPDATE " . $this->carsTable . " SET status = 'Rented' WHERE car_id = :car_id");
+            $stmt2->execute([':car_id' => $carId]);
+
+            return $this->conn->commit();
+        } catch (Exception $e) {
+            if ($this->conn->inTransaction()) {
+                $this->conn->rollBack();
+            }
+            error_log("Failed to complete booking context: " . $e->getMessage());
             return false;
         }
     }

@@ -38,7 +38,7 @@ $temp_email = $temp_data['user_email'] ?? 'amazing-hacker@harvard.edu-now-what?'
 
     <div class="auth-container">
         <div class="shield-icon">
-            <i class="fa-solid fa-envelope-shield"></i>
+            <i class="fa-solid fa-envelope"></i>
         </div>
         
         <div class="form-heading">

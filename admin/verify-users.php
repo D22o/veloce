@@ -155,19 +155,36 @@ $pendingRequests = $userService->getPendingVerificationRequest();
                                 </button>
                             </form>
 
-                            <form action="<?= APP_URL ?>/api/status/reject-user" method="POST" style="display: inline-block;">
-                                <input type="hidden" name="verification_id" value="<?php echo $row['user_id']; ?>">
-                                <input type="hidden" name="action_decision" value="rejected">
-                                <button type="submit" style="background: rgba(255, 74, 74, 0.1); border: 1px solid #ff4a4a; color: #ff4a4a; padding: 0.45rem 0.8rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.85rem;">
-                                    <i class="fa-solid fa-user-slash"></i> Reject
-                                </button>
-                            </form>
+                            <button type="button" onclick="openRejectModal(<?php echo $row['user_id']; ?>, '<?php echo addslashes(htmlspecialchars($row['user_name'])); ?>')" style="background: rgba(255, 74, 74, 0.1); border: 1px solid #ff4a4a; color: #ff4a4a; padding: 0.45rem 0.8rem; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.85rem;">
+                                <i class="fa-solid fa-user-slash"></i> Reject
+                            </button>
                         </td>
                     </tr>
                 <?php endforeach; ?>
             <?php endif; ?>
         </tbody>
     </table>
+</div>
+
+<!-- Reject Verification Modal -->
+<div id="rejectModal" class="modal-overlay" onclick="closeRejectModal(event)">
+    <div class="modal-viewport-card" onclick="event.stopPropagation()" style="max-width: 480px;">
+        <header class="modal-header">
+            <h3 style="color: #fff; margin: 0; font-size: 1.1rem;">Reject Verification Document</h3>
+            <button onclick="closeRejectModal(null)" style="background: none; border: none; color: #8da2bb; font-size: 1.25rem; cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <form action="<?= APP_URL ?>/api/status/reject-user" method="POST" style="padding: 1.5rem;">
+            <input type="hidden" name="verification_id" id="reject_user_id">
+            <input type="hidden" name="action_decision" value="rejected">
+            <div class="control-group" style="margin-bottom: 1.25rem;">
+                <label style="color: #8da2bb; font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Reason for Rejection</label>
+                <textarea name="rejection_reason" class="control-input-field" rows="4" placeholder="e.g. Expired ID, illegible text, name mismatch..." required style="width: 100%; resize: vertical; margin-top: 0.5rem;"></textarea>
+            </div>
+            <button type="submit" style="background: #ff4a4a; color: #fff; border: none; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 600; cursor: pointer; width: 100%;">
+                Confirm Rejection
+            </button>
+        </form>
+    </div>
 </div>
 
 <!-- Identity Verification Modal Asset Viewer Overlay -->
@@ -203,6 +220,16 @@ $pendingRequests = $userService->getPendingVerificationRequest();
     function closeDocumentModal(event) {
         if(event && event.target !== document.getElementById('documentViewerModal')) return;
         document.getElementById('documentViewerModal').classList.remove('active');
+    }
+
+    function openRejectModal(userId, userName) {
+        document.getElementById('reject_user_id').value = userId;
+        document.getElementById('rejectModal').classList.add('active');
+    }
+    function closeRejectModal(e) {
+        if (!e || e.target === document.getElementById('rejectModal')) {
+            document.getElementById('rejectModal').classList.remove('active');
+        }
     }
 
     document.addEventListener('keydown', function(e) {

@@ -11,6 +11,10 @@ class UserController
     {
         $this->userModel = new UserModel();
     }
+    public function getUserVerificationDetails(int $userId): ?array
+    {
+        return $this->userModel->getUserVerificationDetails($userId);
+    }
     public function updateUserProfile(int $userId, array $data)
     {
         return $this->userModel->updateUserProfile($userId, $data);

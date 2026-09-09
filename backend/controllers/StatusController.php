@@ -17,22 +17,31 @@ class StatusController
         $this->userModel = new UserModel();
     }
 
-    public function approveAction(int $bookingId): bool
+    public function approveAction(int $bookingId, string $paymentDetails): bool
     {
         $booking = $this->statusModel->getBookingById($bookingId);
         if (!$booking) {
             return false;
         }
-        return $this->statusModel->approveBooking($bookingId, (int)$booking['car_id']);
+        return $this->statusModel->approveBooking($bookingId, $paymentDetails);
     }
 
-    public function declineAction(int $bookingId): bool
+    public function declineAction(int $bookingId, string $rejectionReason = ''): bool
     {
         $booking = $this->statusModel->getBookingById($bookingId);
         if (!$booking) {
             return false;
         }
-        return $this->statusModel->declineBooking($bookingId);
+        return $this->statusModel->declineBooking($bookingId, $rejectionReason);
+    }
+
+    public function activeAction(int $bookingId): bool
+    {
+        $booking = $this->statusModel->getBookingById($bookingId);
+        if (!$booking) {
+            return false;
+        }
+        return $this->statusModel->activeBooking($bookingId, (int)$booking['car_id']);
     }
 
     public function completeAction(int $bookingId): bool
@@ -43,12 +52,14 @@ class StatusController
         }
         return $this->statusModel->completeBooking($bookingId, (int)$booking['car_id']);
     }
-    public function approveUserVerification(int $userId, string $status)
+    public function approveUserVerification(int $userId, string $status = 'approved'): bool
     {
-        return $this->userModel->updateUserVerificationStatus($userId, $status);
+        // Pass null as the 3rd parameter to clear any existing rejection reasons on approval
+        return $this->userModel->updateUserVerificationStatus($userId, $status, null);
     }
-    public function rejectUserVerification(int $userId, string $status)
+
+    public function rejectUserVerification(int $userId, string $status = 'rejected', ?string $rejectionReason = null): bool
     {
-        return $this->userModel->updateUserVerificationStatus($userId, $status);
+        return $this->userModel->updateUserVerificationStatus($userId, $status, $rejectionReason);
     }
 }
