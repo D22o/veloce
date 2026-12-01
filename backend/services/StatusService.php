@@ -50,9 +50,36 @@ class StatusService
                 $this->validateAdminRejectUser($data);
                 break;
 
+            case 'status/delete-status':
+                $this->validateDeleteAction($data);
+                break;
+
             default:
                 throw new Exception("Action not recognized: " . $action);
         }
+    }
+    
+    private function validateDeleteAction(array $data): void
+    {
+        $bookingId = filter_var($data['id'] ?? null, FILTER_VALIDATE_INT);
+        $rejectionReason = trim($data['rejection_reason'] ?? '');
+        
+        if (!$bookingId) {
+            $_SESSION['booking_admin_error'] = "Invalid or missing tracking identifier.";
+            $this->redirect("admin/manage-bookings");
+        }
+
+        if (empty($rejectionReason)) {
+            $_SESSION['booking_admin_error'] = "Please provide a reason for declining the reservation.";
+            $this->redirect("admin/manage-bookings");
+        }
+
+        if ($this->statusController->deleteAction($bookingId, $rejectionReason)) {
+            $_SESSION['booking_admin_success'] = "Transaction successfully deleted from the system.";
+        } else {
+            $_SESSION['booking_admin_error'] = "Deletion failed: Target transaction missing or rejected.";
+        }
+        $this->redirect("admin/manage-bookings");
     }
 
     private function validateApproveAction(array $data): void

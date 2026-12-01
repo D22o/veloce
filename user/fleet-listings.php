@@ -162,6 +162,17 @@ $availableCars = $listingService->searchAvailableFleet($search, $type);
         margin-top: 1.5rem; 
         display: none; 
     }
+
+    #bookingOverlay input[type="date"]::-webkit-calendar-picker-indicator {
+        cursor: pointer;
+        opacity: 0.85;
+        /* Turns a black icon light/silver (#8da2bb-ish) */
+        filter: invert(68%) sepia(14%) saturate(568%) hue-rotate(174deg) brightness(92%) contrast(88%);
+    }
+
+    #bookingOverlay input[type="date"]::-webkit-calendar-picker-indicator:hover {
+        opacity: 1;
+    }
 </style>
 
 <!-- Verification Status Guards -->
@@ -290,7 +301,7 @@ $availableCars = $listingService->searchAvailableFleet($search, $type);
                     <label style="color: #8da2bb; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Payment Method</label>
                     <select name="payment_method" id="inputPaymentMethod" class="filter-dropdown" style="width:100%; box-sizing: border-box;" required>
                         <option value="" disabled selected>Select Payment Option</option>
-                        <option value="Cash">Cash</option>
+                        <option value="Maya">Maya</option>
                         <option value="GCash">GCash</option>
                         <option value="Bank Transfer">Bank Transfer</option>
                     </select>

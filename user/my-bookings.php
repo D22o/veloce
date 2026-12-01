@@ -121,7 +121,7 @@ $myBookings = $bookingService->getAllBookingsByUserId($userId);
                                             <i class="fa-solid fa-ban"></i> Cancel Booking
                                         </button>
 
-                                    <?php elseif ($status === 'Cancelled'): ?>
+                                    <?php elseif ($status === 'Cancelled' || $status ==='Deleted'): ?>
                                         <?php if (!empty($row['rejection_reason'])): ?>
                                             <button type="button" class="btn-action btn-reason" onclick="openReasonModal('<?php echo htmlspecialchars($row['brand'] . ' ' . $row['model'], ENT_QUOTES); ?>', '<?php echo htmlspecialchars($row['rejection_reason'], ENT_QUOTES); ?>')">
                                                 <i class="fa-solid fa-circle-xmark"></i> View Reason

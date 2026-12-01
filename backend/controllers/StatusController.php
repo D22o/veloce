@@ -44,6 +44,15 @@ class StatusController
         return $this->statusModel->activeBooking($bookingId, (int)$booking['car_id']);
     }
 
+    public function deleteAction(int $bookingId, string $rejectionReason = ''): bool
+    {
+        $booking = $this->statusModel->getBookingById($bookingId);
+        if (!$booking) {
+            return false;
+        }
+        return $this->statusModel->deleteBooking($bookingId, (int)$booking['car_id'], $rejectionReason);
+    }
+
     public function completeAction(int $bookingId): bool
     {
         $booking = $this->statusModel->getBookingById($bookingId);

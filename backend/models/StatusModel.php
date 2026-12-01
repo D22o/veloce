@@ -127,4 +127,35 @@ class StatusModel
             return false;
         }
     }
+
+    /**
+     * Deletes a booking: Removes booking record and releases vehicle back to 'Available' pool
+     */
+    public function deleteBooking(int $bookingId, int $carId, string $reason): bool
+    {
+        try {
+            $this->conn->beginTransaction();
+
+            $query = "UPDATE " . $this->bookingsTable . " 
+                  SET booking_status = 'Deleted', rejection_reason = :reason 
+                  WHERE booking_id = :id";
+
+            $stmt = $this->conn->prepare($query);
+            $stmt->execute([
+                ':reason' => $reason,
+                ':id'     => $bookingId
+            ]);
+
+            $stmt2 = $this->conn->prepare("UPDATE " . $this->carsTable . " SET status = 'Available' WHERE car_id = :car_id");
+            $stmt2->execute([':car_id' => $carId]);
+
+            return $this->conn->commit();
+        } catch (Exception $e) {
+            if ($this->conn->inTransaction()) {
+                $this->conn->rollBack();
+            }
+            error_log("Failed to delete booking context: " . $e->getMessage());
+            return false;
+        }
+    }
 }

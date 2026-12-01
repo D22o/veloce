@@ -41,7 +41,7 @@ class BookingService
             $this->abort("Unauthorized access. Please log in first.", "user/fleet-listings");
         }
 
-        $allowedPaymentMethods = ['Cash', 'GCash', 'Bank Transfer'];
+        $allowedPaymentMethods = ['Maya', 'GCash', 'Bank Transfer'];
         $paymentMethod = isset($data['payment_method']) ? trim($data['payment_method']) : '';
 
         // Sanitize and validate inputs
@@ -63,7 +63,7 @@ class BookingService
         }
 
         if (!$cleanedData['payment_method']) {
-            $this->abort("Please select a valid payment method (Cash, GCash, or Bank Transfer).", "user/fleet-listings");
+            $this->abort("Please select a valid payment method (Maya, GCash, or Bank Transfer).", "user/fleet-listings");
         }
 
         // 2. Date Format Validation

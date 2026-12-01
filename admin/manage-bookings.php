@@ -103,6 +103,10 @@ $allBookings = $bookingService->getAllBookings();
                                     
                                     <?php elseif ($status === 'Approved'): ?>
                                         <button onclick="openStatusConfirmModal(<?php echo $row['booking_id']; ?>, 'active', '<?php echo htmlspecialchars($row['brand'] . ' ' . $row['model'], ENT_QUOTES); ?>', '<?php echo htmlspecialchars($row['user_name'], ENT_QUOTES); ?>')" class="btn-action btn-complete-trans"><i class="fa-solid fa-circle-check"></i> Complete Transaction</button>
+
+                                        <?php if ($row['payment_status'] === 'Unpaid'): ?>
+                                            <button onclick="openStatusConfirmModal(<?php echo $row['booking_id']; ?>, 'deleted', '<?php echo htmlspecialchars($row['brand'] . ' ' . $row['model'], ENT_QUOTES); ?>', '<?php echo htmlspecialchars($row['user_name'], ENT_QUOTES); ?>')" class="btn-action btn-delete-trans"><i class="fa-solid fa-trash"></i> Delete Transaction</button>
+                                        <?php endif; ?>
                                     
                                     <?php elseif ($status === 'Active'): ?>
                                         <button onclick="openStatusConfirmModal(<?php echo $row['booking_id']; ?>, 'complete', '<?php echo htmlspecialchars($row['brand'] . ' ' . $row['model'], ENT_QUOTES); ?>', '<?php echo htmlspecialchars($row['user_name'], ENT_QUOTES); ?>')" class="btn-action btn-mark-complete"><i class="fa-solid fa-flag-checkered"></i> Mark Complete</button>
@@ -453,6 +457,12 @@ $allBookings = $bookingService->getAllBookings();
     font-weight: 700;
 }
 
+.btn-delete-trans {
+    background: #ff4a4a;
+    color: #fff;
+    font-weight: 700;
+}
+
 .btn-mark-complete {
     background: #2ed573;
     color: #060b13;
@@ -712,6 +722,9 @@ function openStatusConfirmModal(bookingId, actionType, carName, clientName, paym
         } else if (paymentMethod === 'Bank Transfer') {
             paymentDetailsLabel.innerHTML = 'Bank Account / Instructions <span style="color:#2ed573;">*</span>';
             paymentDetailsInput.placeholder = 'e.g., BDO Account: 1234-5678-90, Name: Veloce Rentals.';
+        } else if (paymentMethod === 'Maya') {
+            paymentDetailsLabel.innerHTML = 'Maya Account / Instructions <span style="color:#2ed573;">*</span>';
+            paymentDetailsInput.placeholder = 'e.g., Maya Name: Admin, Number: 09123456789. Send receipt via chat.';
         } else {
             paymentDetailsLabel.innerHTML = 'Payment / Collection Instructions <span style="color:#2ed573;">*</span>';
             paymentDetailsInput.placeholder = 'e.g., Please pay in cash upon picking up the vehicle at our office.';
@@ -759,6 +772,21 @@ function openStatusConfirmModal(bookingId, actionType, carName, clientName, paym
         submitBtn.style.background = '#2ed573';
         submitBtn.style.color = '#060b13';
         submitBtn.textContent = "Complete Journey";
+
+    } else if (actionType === 'deleted') {
+        formAction.action = '<?= APP_URL ?>/api/status/delete-status';
+        iconDiv.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+        iconDiv.style.color = '#ff4a4a';
+        titleText.textContent = "Delete Rental Request";
+        descText.innerHTML = `Delete booking Request for <strong>${carName}</strong> by <strong>${clientName}</strong>?`;
+        subtextText.textContent = "Please specify a reason for DELETING below.";
+        
+        rejectionContainer.style.display = 'block';
+        rejectionInput.required = true;
+
+        submitBtn.style.background = '#ff4a4a';
+        submitBtn.style.color = '#ffffff';
+        submitBtn.textContent = "Delete Reservation Request";
     }
 
     modal.style.display = 'flex';

@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Sep 09, 2026 at 08:47 PM
+-- Generation Time: Dec 01, 2026 at 08:33 AM
 -- Server version: 10.4.32-MariaDB
--- PHP Version: 8.0.30
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -35,11 +35,11 @@ CREATE TABLE `bookings` (
   `return_date` date NOT NULL,
   `total_days` int(3) NOT NULL,
   `total_price` decimal(10,2) NOT NULL,
-  `booking_status` enum('Pending','Approved','Active','Completed','Cancelled') NOT NULL DEFAULT 'Pending',
+  `booking_status` enum('Pending','Approved','Active','Completed','Cancelled','Deleted') NOT NULL DEFAULT 'Pending',
   `payment_status` enum('Unpaid','Paid','Refunded','Pending_Review') NOT NULL DEFAULT 'Unpaid',
   `payment_proof` varchar(50) NOT NULL,
   `payment_reference` varchar(60) NOT NULL,
-  `payment_method` enum('Cash','GCash','Bank Transfer') NOT NULL,
+  `payment_method` enum('Maya','GCash','Bank Transfer') NOT NULL,
   `payment_details` text NOT NULL,
   `rejection_reason` text NOT NULL,
   `cancel_reason` text NOT NULL,
@@ -101,9 +101,6 @@ CREATE TABLE `user_verifications` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Indexes for dumped tables
---
 
 --
 -- Triggers `users` -- uncomment if have a permission to create triggers
@@ -129,7 +126,10 @@ CREATE TABLE `user_verifications` (
 -- $$
 -- DELIMITER ;
 
--- --------------------------------------------------------
+
+--
+-- Indexes for dumped tables
+--
 
 --
 -- Indexes for table `bookings`
@@ -168,25 +168,25 @@ ALTER TABLE `user_verifications`
 -- AUTO_INCREMENT for table `bookings`
 --
 ALTER TABLE `bookings`
-  MODIFY `booking_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `booking_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `cars`
 --
 ALTER TABLE `cars`
-  MODIFY `car_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `car_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `user_verifications`
 --
 ALTER TABLE `user_verifications`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- Constraints for dumped tables
