@@ -85,7 +85,7 @@ $allBookings = $bookingService->getAllBookings();
                                 <div class="action-buttons-group">
                                     <!-- VIEW PAYMENT PROOF BUTTON -->
                                     <?php if (!empty($row['payment_proof'])): ?>
-                                        <button onclick="openProofModal('<?= APP_URL . '/data/payments/' . htmlspecialchars($row['payment_proof'], ENT_QUOTES) ?>')" class="btn-action btn-proof">
+                                        <button onclick="openProofModal('<?= APP_URL . '/data/payments/' . htmlspecialchars($row['payment_proof'], ENT_QUOTES) ?>', '<?php echo htmlspecialchars($row['payment_reference'], ENT_QUOTES); ?>')" class="btn-action btn-proof">
                                             <i class="fa-solid fa-receipt"></i> View Proof
                                         </button>
                                     <?php endif; ?>
@@ -104,9 +104,7 @@ $allBookings = $bookingService->getAllBookings();
                                     <?php elseif ($status === 'Approved'): ?>
                                         <button onclick="openStatusConfirmModal(<?php echo $row['booking_id']; ?>, 'active', '<?php echo htmlspecialchars($row['brand'] . ' ' . $row['model'], ENT_QUOTES); ?>', '<?php echo htmlspecialchars($row['user_name'], ENT_QUOTES); ?>')" class="btn-action btn-complete-trans"><i class="fa-solid fa-circle-check"></i> Complete Transaction</button>
 
-                                        <?php if ($row['payment_status'] === 'Unpaid'): ?>
-                                            <button onclick="openStatusConfirmModal(<?php echo $row['booking_id']; ?>, 'deleted', '<?php echo htmlspecialchars($row['brand'] . ' ' . $row['model'], ENT_QUOTES); ?>', '<?php echo htmlspecialchars($row['user_name'], ENT_QUOTES); ?>')" class="btn-action btn-delete-trans"><i class="fa-solid fa-trash"></i> Delete Transaction</button>
-                                        <?php endif; ?>
+                                        <button onclick="openStatusConfirmModal(<?php echo $row['booking_id']; ?>, 'deleted', '<?php echo htmlspecialchars($row['brand'] . ' ' . $row['model'], ENT_QUOTES); ?>', '<?php echo htmlspecialchars($row['user_name'], ENT_QUOTES); ?>')" class="btn-action btn-delete-trans"><i class="fa-solid fa-trash"></i> Delete Transaction</button>
                                     
                                     <?php elseif ($status === 'Active'): ?>
                                         <button onclick="openStatusConfirmModal(<?php echo $row['booking_id']; ?>, 'complete', '<?php echo htmlspecialchars($row['brand'] . ' ' . $row['model'], ENT_QUOTES); ?>', '<?php echo htmlspecialchars($row['user_name'], ENT_QUOTES); ?>')" class="btn-action btn-mark-complete"><i class="fa-solid fa-flag-checkered"></i> Mark Complete</button>
@@ -195,6 +193,7 @@ $allBookings = $bookingService->getAllBookings();
 <div id="paymentProofModal" class="system-modal-overlay">
     <div class="system-modal-box proof-modal-box">
         <h3 style="margin-bottom: 1rem;"><i class="fa-solid fa-receipt" style="color: #1e6fff; margin-right: 0.5rem;"></i> Payment Verification Proof</h3>
+        <span id="proofReference" style="display: block; margin-bottom: 0.5rem; color: #8da2bb; font-size: 0.9rem; font-family: monospace;"></span>
         <div class="proof-image-container">
             <img id="proofImageElement" src="" alt="Payment Verification Receipt">
         </div>
@@ -242,7 +241,7 @@ $allBookings = $bookingService->getAllBookings();
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     animation: modalFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     box-sizing: border-box;
-    max-height: 90vh;
+    max-height: 100vh;
     overflow-y: auto;
 }
 
@@ -796,8 +795,9 @@ function closeStatusConfirmModal() {
     document.getElementById('statusConfirmModal').style.display = 'none';
 }
 
-function openProofModal(imageUrl) {
+function openProofModal(imageUrl, reference) {
     document.getElementById('proofImageElement').src = imageUrl;
+    document.getElementById('proofReference').textContent = `Reference: ${reference}`;
     document.getElementById('paymentProofModal').style.display = 'flex';
 }
 
