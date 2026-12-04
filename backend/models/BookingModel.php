@@ -195,7 +195,7 @@ class BookingModel
     {
         $query = "SELECT SUM(total_price) FROM " . $this->table . " 
                   WHERE booking_status IN ('Completed', 'Active', 'Approved')
-                  OR payment_status = 'Paid'";
+                  AND payment_status = 'Paid'";
         
         $stmt = $this->conn->query($query);
         $total = $stmt->fetchColumn();
