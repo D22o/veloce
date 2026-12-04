@@ -54,9 +54,9 @@ $operationalLogs = $metrics['operational_log'];
 <div class="data-table-container">
     <div class="table-header-block" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
         <h2>Global Operational Log</h2>
-        <a href="<?= APP_URL ?>/admin/audit-verifications" style="color: #1e6fff; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
+       <!-- <a href="<?= APP_URL ?>/admin/audit-verifications" style="color: #1e6fff; text-decoration: none; font-size: 0.85rem; font-weight: 600;">
             Manage Audits <i class="fa-solid fa-arrow-right"></i>
-        </a>
+        </a> -->
     </div>
 
     <table class="veloce-table">

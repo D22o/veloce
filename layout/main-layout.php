@@ -47,7 +47,7 @@ function renderDashboardHeader(String $title, String $activePage, String $role =
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Veloce | <?php echo htmlspecialchars($title); ?></title>
+    <title>VISTA | <?php echo htmlspecialchars($title); ?></title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="shortcut icon" href="../assets/logo.png" type="image/png">
     <link rel="stylesheet" href="../assets/css/css-variables.css">
@@ -60,7 +60,7 @@ function renderDashboardHeader(String $title, String $activePage, String $role =
 
     <aside class="dash-sidebar" id="dashboardSidebar">
         <div class="sidebar-brand">
-            <i class="fa-solid fa-car-side"></i> VELOCE
+            <i class="fa-solid fa-car-side"></i> VISTA
         </div>
         <nav class="sidebar-menu">
             <?php if ($isAdmin): ?>

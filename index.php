@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Veloce | Premium Car Rental</title>
+    <title>VISTA | Premium Car Rental</title>
     <link rel="shortcut icon" href="assets/logo.png" type="image/png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/index.css">
@@ -14,16 +14,16 @@
 
     <header class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="/" class="logo"><i class="fa-solid fa-car-side"></i> VELOCE</a>
+            <a href="#home" class="logo"><i class="fa-solid fa-car-side"></i> VISTA</a>
             <nav class="nav-menu" id="navMenu">
                 <a href="#home" class="nav-link active">Home</a>
-                <a href="#features" class="nav-link">Why Us</a>
-                <a href="#cars" class="nav-link">Our Fleet</a>
-                <a href="#testimonials" class="nav-link">Reviews</a>
+              <!--  <a href="auth/login" class="nav-link">Why Us</a> -->
+                <a href="auth/login" class="nav-link">Our Fleet</a>
+                <a href="auth/login" class="nav-link">Reviews</a>
             </nav>
             <div class="nav-actions">
                 <a href="auth/login" class="btn btn-secondary">Sign In</a>
-                <a href="#cars" class="btn btn-primary">Book Now</a>
+                <a href="auth/login" class="btn btn-primary">Book Now</a>
             </div>
             <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
                 <i class="fa-solid fa-bars"></i>
@@ -48,12 +48,12 @@
                 </div>
                 <div class="hero-stats">
                     <div class="stat-item">
-                        <span class="stat-number" data-target="250">0</span>+
-                        <span class="stat-label">Vehicles</span>
+                        <span class="stat-number" data-target="1000">0</span>+
+                        <span class="stat-label">Facebook Follwers</span>
                     </div>
                     <div class="stat-item">
-                        <span class="stat-number" data-target="15">0</span>K+
-                        <span class="stat-label">Happy Clients</span>
+                        <span class="stat-number" data-target="1">0</span>+
+                        <span class="stat-label">In Service</span>
                     </div>
                     <div class="stat-item">
                         <span class="stat-number" data-target="99">0</span>%
@@ -82,13 +82,13 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> 
 
-    <section id="features" class="features-section">
+   <!-- <section id="features" class="features-section">
         <div class="container">
             <div class="section-header">
                 <span class="section-badge">Advantages</span>
-                <h2>Why Choose <span class="gradient-text">Veloce</span></h2>
+                <h2>Why Choose <span class="gradient-text">Vista</span></h2>
                 <p>We redefine premium car rentals with seamless service and first-class security.</p>
             </div>
             <div class="features-grid">
@@ -112,10 +112,10 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 
     <!-- UPDATED CARS SECTION -->
-    <section id="cars" class="fleet-section">
+  <!--  <section id="cars" class="fleet-section">
         <div class="container-fluid">
             <div class="section-header">
                 <span class="section-badge">Collection</span>
@@ -126,7 +126,7 @@
             <div class="carousel-wrapper">
                 <div class="carousel-track" id="carouselTrack">
                     <!-- Original Set -->
-                    <div class="car-card" data-category="sedan">
+                  <!--  <div class="car-card" data-category="sedan">
                         <div class="car-img-wrapper">
                             <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=600&q=80" alt="Toyota Vios City Sedan">
                             <span class="car-category-badge">Sedan</span>
@@ -233,9 +233,9 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 
-    <section id="testimonials" class="testimonials-section">
+   <!-- <section id="testimonials" class="testimonials-section">
         <div class="container">
             <div class="section-header">
                 <span class="section-badge">Testimonials</span>
@@ -281,13 +281,13 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 
-    <section class="cta-section">
+   <!-- <section class="cta-section">
         <div class="cta-container">
             <div class="cta-content">
                 <h2>Ready to <span class="gradient-text">Hit the Road?</span></h2>
-                <p>Join thousands of satisfied drivers who trust Veloce for their rental needs. Book now and experience the difference.</p>
+                <p>Join thousands of satisfied drivers who trust Vista for their rental needs. Book now and experience the difference.</p>
                 <div class="cta-buttons">
                     <a href="#cars" class="btn btn-primary btn-lg">Browse Fleet</a>
                     <a href="tel:+63123456789" class="btn btn-outline btn-lg">
@@ -304,13 +304,13 @@
                 <i class="fa-solid fa-car-side cta-icon"></i>
             </div>
         </div>
-    </section>
+    </section> -->
 
     <footer>
         <div class="footer-container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <a href="/" class="logo footer-logo"><i class="fa-solid fa-car-side"></i> VELOCE</a>
+                    <a href="/" class="logo footer-logo"><i class="fa-solid fa-car-side"></i> VISTA</a>
                     <p>Premium car rentals engineered for excellence. Drive the future today.</p>
                     <div class="social-links">
                         <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
@@ -322,26 +322,26 @@
                 <div class="footer-links">
                     <h4>Quick Links</h4>
                     <a href="#home">Home</a>
-                    <a href="#features">Why Us</a>
-                    <a href="#cars">Fleet</a>
-                    <a href="#testimonials">Reviews</a>
+                    <a href="auth/login">Why Us</a>
+                    <a href="auth/login">Fleet</a>
+                    <a href="auth/login">Reviews</a>
                 </div>
-                <div class="footer-links">
+               <!-- <div class="footer-links">
                     <h4>Services</h4>
                     <a href="#">Daily Rentals</a>
                     <a href="#">Long Term</a>
                     <a href="#">Corporate</a>
                     <a href="#">Chauffeur</a>
-                </div>
+                </div> -->
                 <div class="footer-links">
                     <h4>Contact</h4>
                     <a href="tel:+63123456789"><i class="fa-solid fa-phone"></i> +63 123 456 789</a>
-                    <a href="mailto:hello@veloce.com"><i class="fa-solid fa-envelope"></i> hello@veloce.com</a>
-                    <a href="#"><i class="fa-solid fa-location-dot"></i> Makati City, PH</a>
+                    <a href="mailto:@gmail.com"><i class="fa-solid fa-envelope"></i> gmail.com</a>
+                    <a href="#"><i class="fa-solid fa-location-dot"></i> Olongapo City, PH</a>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 VELOCE Rent A Car. Engineered for excellence.</p>
+                <p>&copy; 2026 VISTA Rent A Car.</p>
                 <div class="footer-legal">
                     <a href="#">Privacy Policy</a>
                     <a href="#">Terms of Service</a>

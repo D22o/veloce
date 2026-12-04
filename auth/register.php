@@ -7,7 +7,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Veloce | Client Registration</title>
+    <title>VISTA | Client Registration</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../assets/css/css-variables.css">
     <link rel="stylesheet" href="../assets/css/auth.css">
@@ -22,12 +22,12 @@
             <div class="banner-content">
                 <a href="../index" class="back-home-link"><i class="fa-solid fa-arrow-left"></i> Back to Main Showcase</a>
                 <div class="brand-showcase">
-                    <div class="logo"><i class="fa-solid fa-car-side"></i> VELOCE</div>
+                    <div class="logo"><i class="fa-solid fa-car-side"></i> VISTA</div>
                     <h2>Your Premium Key Awaits.</h2>
                     <p>Join an exclusive collective of drivers. Create your encrypted dashboard profile to unlock instant verification.</p>
                 </div>
                 <div class="banner-footer">
-                    <p>&copy; 2026 VELOCE. End-to-end data safety protocol.</p>
+                    <p>&copy; 2026 VISTA. End-to-end data safety protocol.</p>
                 </div>
             </div>
         </div>
@@ -59,11 +59,11 @@
                     <div class="input-grid">
                         <div class="input-group">
                             <label for="reg-first"><i class="fa-solid fa-user"></i> First Name</label>
-                            <input type="text" id="reg-first" name="first_name" placeholder="John" required>
+                            <input type="text" id="reg-first" name="first_name" placeholder="Name" required>
                         </div>
                         <div class="input-group">
                             <label for="reg-last">Last Name</label>
-                            <input type="text" id="reg-last" name="last_name" placeholder="Doe" required>
+                            <input type="text" id="reg-last" name="last_name" placeholder="Last Name" required>
                         </div>
                     </div>
 
